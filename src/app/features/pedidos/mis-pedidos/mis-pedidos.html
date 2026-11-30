@@ -16,7 +16,7 @@
     </div>
   } @else {
     <div class="space-y-4">
-      @for (pedido of pedidos(); track pedido.id) {
+      @for (pedido of pedidosPagina(); track pedido.id) {
         <div class="bg-white rounded-xl border border-slate-200 p-4">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
@@ -46,5 +46,10 @@
         </div>
       }
     </div>
+
+    @if (pedidos().length > rows) {
+      <p-paginator class="block mt-6" [first]="first()" [rows]="rows" [totalRecords]="pedidos().length"
+                   (onPageChange)="cambiarPagina($event)" />
+    }
   }
 </div>

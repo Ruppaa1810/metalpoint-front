@@ -8,7 +8,7 @@
       <p class="text-slate-600 mb-6">Tu pedido <strong>#{{ pedido.id }}</strong> quedó registrado.</p>
 
       <div class="bg-slate-50 rounded-xl p-4 text-left space-y-1 text-sm mb-6">
-        <p><span class="text-slate-500">Total:</span> <strong>$ {{ pedido.total.toLocaleString('es-AR') }}</strong></p>
+        <p><span class="text-slate-500">Total:</span> <strong>$ {{ pedido.total.toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }}</strong></p>
         <p><span class="text-slate-500">Método de pago:</span> {{ pedido.metodo_pago }}</p>
         <p><span class="text-slate-500">Estado del pago:</span> {{ pedido.estado_pago }}</p>
         <p><span class="text-slate-500">Envío a:</span> {{ pedido.direccion_envio }}</p>
@@ -19,13 +19,13 @@
         @case ('Transferencia') {
           <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 text-left text-sm text-amber-900 mb-6">
             <p class="font-semibold mb-1">Instrucciones para la transferencia</p>
-            <p>Transferí $ {{ pedido.total.toLocaleString('es-AR') }} a la cuenta de MetalPoint (CBU 0000000000000000000000 · alias METALPOINT.PAGOS, datos de ejemplo) y poné el número de pedido #{{ pedido.id }} en el concepto.</p>
+            <p>Transferí $ {{ pedido.total.toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }} a la cuenta de MetalPoint (CBU 0000000000000000000000 · alias METALPOINT.PAGOS, datos de ejemplo) y poné el número de pedido #{{ pedido.id }} en el concepto.</p>
           </div>
         }
         @case ('Efectivo') {
           <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 text-left text-sm text-amber-900 mb-6">
             <p class="font-semibold mb-1">Instrucciones para el pago en efectivo</p>
-            <p>Pagás $ {{ pedido.total.toLocaleString('es-AR') }} en efectivo cuando recibís el pedido. Tené a mano el número de pedido #{{ pedido.id }}.</p>
+            <p>Pagás $ {{ pedido.total.toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }} en efectivo cuando recibís el pedido. Tené a mano el número de pedido #{{ pedido.id }}.</p>
           </div>
         }
       }
@@ -110,14 +110,14 @@
             @for (item of carritoService.items(); track item.producto.id) {
               <li class="flex justify-between gap-3">
                 <span class="text-slate-600">{{ item.producto.nombre }} x{{ item.cantidad }}</span>
-                <span class="font-semibold text-slate-900 whitespace-nowrap">$ {{ (item.producto.precio * item.cantidad).toLocaleString('es-AR') }}</span>
+                <span class="font-semibold text-slate-900 whitespace-nowrap">$ {{ (item.producto.precio * item.cantidad).toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }}</span>
               </li>
             }
           </ul>
           <p-divider></p-divider>
           <div class="flex justify-between items-baseline mb-6">
             <span class="font-bold text-slate-900">Total</span>
-            <span class="text-2xl font-black text-slate-900">$ {{ carritoService.total().toLocaleString('es-AR') }}</span>
+            <span class="text-2xl font-black text-slate-900">$ {{ carritoService.total().toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }}</span>
           </div>
           <p-button type="submit" styleClass="w-full" class="w-full" [loading]="isLoading()" icon="pi pi-lock"
             [label]="formCheckout.value.metodo_pago === 'Tarjeta' ? 'Pagar y Confirmar Pedido' : 'Confirmar Pedido (Pago Manual)'"></p-button>

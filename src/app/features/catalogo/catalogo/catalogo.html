@@ -76,10 +76,14 @@
             }
           </p>
           <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6 transition-opacity" [class.opacity-50]="cargando()">
-            @for (producto of productos(); track producto.id) {
+            @for (producto of productosPagina(); track producto.id) {
               <app-producto-card [producto]="producto" (agregarCarrito)="sumarAlCarrito($event)" />
             }
           </div>
+          @if (productos().length > rows) {
+            <p-paginator class="block mt-6" [first]="first()" [rows]="rows" [totalRecords]="productos().length"
+                         (onPageChange)="cambiarPagina($event)" />
+          }
         } @else {
           <div class="text-center py-20 text-slate-400">
             <i class="pi pi-search text-5xl block mb-4"></i>

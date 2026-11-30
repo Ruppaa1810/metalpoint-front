@@ -1,7 +1,8 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { ButtonModule } from 'primeng/button';
 import { SkeletonModule } from 'primeng/skeleton';
+import { PaginatorModule, PaginatorState } from 'primeng/paginator';
 import { SelectModule } from 'primeng/select';
 import { InputTextModule } from 'primeng/inputtext';
 import { InputGroupModule } from 'primeng/inputgroup';
@@ -20,7 +21,7 @@ import { MessageService } from 'primeng/api';
 @Component({
   selector: 'app-catalogo',
   imports: [ButtonModule, SkeletonModule, SelectModule, InputTextModule, InputGroupModule,
-    InputGroupAddonModule, ReactiveFormsModule, ProductoCard],
+    InputGroupAddonModule, PaginatorModule, ReactiveFormsModule, ProductoCard],
   templateUrl: './catalogo.html',
   styles: ``,
 })
@@ -34,6 +35,16 @@ export class Catalogo {
 
   protected productos = signal<Producto[]>([]);
   protected cargando = signal<boolean>(false);
+
+  // Paginación: first es el primer producto que se muestra y rows cuántos entran por página
+  protected first = signal<number>(0);
+  protected rows = 9;
+
+  // Solo los productos de la página actual
+  protected productosPagina = computed(() =>
+    this.productos().slice(this.first(), this.first() + this.rows)
+  );
+
   protected huboError = signal<boolean>(false);
 
   // Opciones de los select de filtros
@@ -45,6 +56,8 @@ export class Catalogo {
   protected filtrosAbiertos = signal<boolean>(false);
 
   opcionesOrden = [
+    { name: 'Nombre: A a Z', id: 'nombre_asc' },
+    { name: 'Nombre: Z a A', id: 'nombre_desc' },
     { name: 'Precio: menor a mayor', id: 'precio_asc' },
     { name: 'Precio: mayor a menor', id: 'precio_desc' },
   ];
@@ -99,6 +112,7 @@ export class Catalogo {
     ).subscribe({
       next: (data) => {
         this.productos.set(data);
+        this.first.set(0); // cada búsqueda nueva arranca en la página 1
       },
       error: () => {
         this.huboError.set(true);
@@ -121,6 +135,11 @@ export class Catalogo {
         this.marcas.set(data);
       }
     });
+  }
+
+  cambiarPagina(event: PaginatorState) {
+    this.first.set(event.first ?? 0);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   limpiarFiltros() {

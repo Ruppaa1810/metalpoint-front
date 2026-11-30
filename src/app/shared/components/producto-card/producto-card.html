@@ -27,7 +27,7 @@
     </a>
 
     <div class="mt-auto flex items-center justify-between pt-2">
-      <span class="text-lg font-bold text-slate-900">$ {{ producto().precio.toLocaleString('es-AR') }}</span>
+      <span class="text-lg font-bold text-slate-900">$ {{ producto().precio.toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }}</span>
       @if (producto().stock > 0) {
         <p-button label="Agregar" icon="pi pi-cart-plus" (onClick)="agregarAlCarrito()"></p-button>
       } @else {

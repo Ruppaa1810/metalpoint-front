@@ -1,7 +1,8 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { ButtonModule } from 'primeng/button';
+import { PaginatorModule, PaginatorState } from 'primeng/paginator';
 import { TagModule } from 'primeng/tag';
 import { SkeletonModule } from 'primeng/skeleton';
 import { finalize } from 'rxjs';
@@ -11,7 +12,7 @@ import { PedidoDetalle } from '../../../shared/components/pedido-detalle/pedido-
 
 @Component({
   selector: 'app-mis-pedidos',
-  imports: [DatePipe, RouterLink, ButtonModule, TagModule, SkeletonModule, PedidoDetalle],
+  imports: [DatePipe, RouterLink, ButtonModule, TagModule, SkeletonModule, PaginatorModule, PedidoDetalle],
   templateUrl: './mis-pedidos.html',
   styles: ``,
 })
@@ -20,6 +21,14 @@ export class MisPedidos {
 
   protected pedidos = signal<Pedido[]>([]);
   protected cargando = signal<boolean>(false);
+
+  // Paginación, igual que en el catálogo
+  protected first = signal<number>(0);
+  protected rows = 5;
+  protected pedidosPagina = computed(() =>
+    this.pedidos().slice(this.first(), this.first() + this.rows)
+  );
+
   protected huboError = signal<boolean>(false);
 
   // Número del pedido que tiene el detalle abierto (null = ninguno)
@@ -43,6 +52,10 @@ export class MisPedidos {
         this.huboError.set(true);
       }
     });
+  }
+
+  cambiarPagina(event: PaginatorState) {
+    this.first.set(event.first ?? 0);
   }
 
   // Abre el detalle de un pedido, o lo cierra si ya estaba abierto
