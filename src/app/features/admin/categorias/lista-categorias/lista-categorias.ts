@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { ButtonModule } from 'primeng/button';
 import { SkeletonModule } from 'primeng/skeleton';
@@ -25,8 +25,25 @@ export class ListaCategorias {
 
   protected categorias = signal<Categoria[]>([]);
 
+  // Lo que escribieron en el filtro (componente hijo) y la lista ya filtrada
+  protected busqueda = signal<string>('');
+  protected categoriasFiltradas = computed(() =>
+    this.categorias().filter(categoria => categoria.nombre.toLowerCase().includes(this.busqueda().toLowerCase()))
+  );
+
+  // Primera fila que muestra la tabla (para volver a la página 1 al filtrar)
+  protected first = signal<number>(0);
+
   ngOnInit() {
     this.obtenerCategorias();
+  }
+
+  /**
+   * Se ejecuta cuando el hijo (el filtro) emite el evento filtrar
+   */
+  filtrar(busqueda: string) {
+    this.busqueda.set(busqueda);
+    this.first.set(0);
   }
 
   obtenerCategorias() {

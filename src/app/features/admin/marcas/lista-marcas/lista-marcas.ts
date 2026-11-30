@@ -1,17 +1,18 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { ButtonModule } from 'primeng/button';
 import { SkeletonModule } from 'primeng/skeleton';
 import { TableModule } from 'primeng/table';
 import { TagModule } from 'primeng/tag';
 import { PageHeader } from '../../../../shared/components/page-header/page-header';
+import { FiltroMarcas } from './filtro-marcas/filtro-marcas';
 import { MarcasService } from '../marcas.service';
 import { Marca } from '../../../../core/models/marca.model';
 import { ConfirmationService, MessageService } from 'primeng/api';
 
 @Component({
   selector: 'app-lista-marcas',
-  imports: [ButtonModule, TableModule, SkeletonModule, TagModule, PageHeader],
+  imports: [ButtonModule, TableModule, SkeletonModule, TagModule, FiltroMarcas, PageHeader],
   templateUrl: './lista-marcas.html',
   styles: ``,
 })
@@ -24,8 +25,25 @@ export class ListaMarcas {
 
   protected marcas = signal<Marca[]>([]);
 
+  // Lo que escribieron en el filtro (componente hijo) y la lista ya filtrada
+  protected busqueda = signal<string>('');
+  protected marcasFiltradas = computed(() =>
+    this.marcas().filter(marca => marca.nombre.toLowerCase().includes(this.busqueda().toLowerCase()))
+  );
+
+  // Primera fila que muestra la tabla (para volver a la página 1 al filtrar)
+  protected first = signal<number>(0);
+
   ngOnInit() {
     this.obtenerMarcas();
+  }
+
+  /**
+   * Se ejecuta cuando el hijo (el filtro) emite el evento filtrar
+   */
+  filtrar(busqueda: string) {
+    this.busqueda.set(busqueda);
+    this.first.set(0);
   }
 
   obtenerMarcas() {

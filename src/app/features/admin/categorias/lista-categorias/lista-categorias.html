@@ -5,13 +5,13 @@
             descripcion="Administra la organización de tus productos por categorias"
             textoBoton="Añadir Categoria" (botonPresionado)="nuevaCategoria()" />
 
-        <app-filtro-categorias></app-filtro-categorias>
+        <app-filtro-categorias (filtrar)="filtrar($event)" />
 
         <!-- TABLA -->
         <div class="card">
 
-            <p-table [value]="categorias()"
-            [paginator]="true" [rows]="5" [tableStyle]="{ 'min-width': '30rem' }">
+            <p-table [value]="categoriasFiltradas()"
+            [paginator]="true" [rows]="5" [(first)]="first" [tableStyle]="{ 'min-width': '30rem' }">
                 <ng-template #header>
                     <tr>
                         <th>Categoria</th>
@@ -39,9 +39,14 @@
                         </td>
                     </tr>
                 </ng-template>
+                <ng-template #emptymessage>
+                    <tr>
+                        <td colspan="4">No se encontraron categorias.</td>
+                    </tr>
+                </ng-template>
                 <ng-template #footer>
                     <tr>
-                        <td colspan="6">En total son {{ categorias() ? categorias().length : 0 }} categorias.</td>
+                        <td colspan="6">En total son {{ categoriasFiltradas().length }} categorias.</td>
                     </tr>
                 </ng-template>
             </p-table>

@@ -5,11 +5,13 @@
             descripcion="Administra las marcas de los productos de la tienda"
             textoBoton="Añadir Marca" (botonPresionado)="nuevaMarca()" />
 
+        <app-filtro-marcas (filtrar)="filtrar($event)" />
+
         <!-- TABLA -->
         <div class="card">
 
-            <p-table [value]="marcas()"
-            [paginator]="true" [rows]="5" [tableStyle]="{ 'min-width': '30rem' }">
+            <p-table [value]="marcasFiltradas()"
+            [paginator]="true" [rows]="5" [(first)]="first" [tableStyle]="{ 'min-width': '30rem' }">
                 <ng-template #header>
                     <tr>
                         <th>Marca</th>
@@ -35,9 +37,14 @@
                         </td>
                     </tr>
                 </ng-template>
+                <ng-template #emptymessage>
+                    <tr>
+                        <td colspan="4">No se encontraron marcas.</td>
+                    </tr>
+                </ng-template>
                 <ng-template #footer>
                     <tr>
-                        <td colspan="6">En total son {{ marcas() ? marcas().length : 0 }} marcas.</td>
+                        <td colspan="6">En total son {{ marcasFiltradas().length }} marcas.</td>
                     </tr>
                 </ng-template>
             </p-table>

@@ -5,12 +5,12 @@
             descripcion="Administra tu catálogo, stock y categorías"
             textoBoton="Añadir nuevo producto" (botonPresionado)="nuevoProducto()" />
 
-        <app-filtro-productos></app-filtro-productos>
+        <app-filtro-productos [categorias]="categorias()" (filtrar)="filtrar($event)" />
 
         <!-- TABLA -->
         <div class="card">
-            <p-table [value]="products()"
-            [paginator]="true" [rows]="5" [tableStyle]="{ 'min-width': '60rem' }">
+            <p-table [value]="productosFiltrados()"
+            [paginator]="true" [rows]="5" [(first)]="first" [tableStyle]="{ 'min-width': '60rem' }">
                 <ng-template #header>
                     <tr>
                         <th>Producto</th>
@@ -33,7 +33,7 @@
                         <td>{{ product.categoria?.nombre }}</td>
                         <td>{{ product.marca?.nombre }}</td>
                         <td>{{ product.stock }}</td>
-                        <td>{{ product.precio }}</td>
+                        <td class="whitespace-nowrap">$ {{ product.precio.toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }}</td>
                         <td>
                             <p-tag [value]="getStatus(product.stock)" [severity]="getSeverity(getStatus(product.stock))" />
                         </td>
@@ -50,9 +50,14 @@
                         </td>
                     </tr>
                 </ng-template>
+                <ng-template #emptymessage>
+                    <tr>
+                        <td colspan="8">No se encontraron productos.</td>
+                    </tr>
+                </ng-template>
                 <ng-template #footer>
                     <tr>
-                        <td colspan="8">En total son {{ products() ? products().length : 0 }} productos.</td>
+                        <td colspan="8">En total son {{ productosFiltrados().length }} productos.</td>
                     </tr>
                 </ng-template>
             </p-table>

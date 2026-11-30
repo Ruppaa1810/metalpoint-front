@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { ButtonModule } from 'primeng/button';
 import { TableModule } from 'primeng/table';
 import { SkeletonModule } from 'primeng/skeleton';
@@ -7,6 +7,8 @@ import { Router } from '@angular/router';
 import { FiltroProductos } from './filtro-productos/filtro-productos';
 import { PageHeader } from '../../../../shared/components/page-header/page-header';
 import { ProductosService } from '../productos.service';
+import { CategoriasService } from '../../categorias/categorias.service';
+import { Categoria } from '../../../../core/models/categoria.model';
 import { Producto } from '../../../../core/models/producto.model';
 import { ConfirmationService, MessageService } from 'primeng/api';
 
@@ -18,15 +20,54 @@ import { ConfirmationService, MessageService } from 'primeng/api';
 })
 export class ListaProductos {
   private productosService = inject(ProductosService);
+  private categoriasService = inject(CategoriasService);
   private router = inject(Router);
 
   private confirmationService = inject(ConfirmationService);
   private toastService = inject(MessageService);
 
   protected products = signal<Producto[]>([]);
+  protected categorias = signal<Categoria[]>([]);
+
+  // Los filtros que eligieron en FiltroProductos (componente hijo)
+  protected filtros = signal<any>({});
+
+  // La lista ya filtrada: se vuelve a calcular sola cuando cambian los productos o los filtros
+  protected productosFiltrados = computed(() => {
+    const busqueda = (this.filtros().busqueda ?? '').toLowerCase();
+    const categoria = this.filtros().categoria;
+    const estado = this.filtros().estado;
+
+    return this.products().filter(producto =>
+      (producto.nombre.toLowerCase().includes(busqueda) || (producto.marca?.nombre ?? '').toLowerCase().includes(busqueda))
+      // Si es una categoría principal también entran los productos de sus subcategorías
+      && (categoria == null || producto.categoria_id == categoria || producto.categoria?.categoria_padre_id == categoria)
+      && (estado == null || this.getStatus(producto.stock) == estado)
+    );
+  });
+
+  // Primera fila que muestra la tabla (para volver a la página 1 al filtrar)
+  protected first = signal<number>(0);
 
   ngOnInit() {
     this.obtenerProductos();
+    this.obtenerCategorias();
+  }
+
+  /**
+   * Se ejecuta cuando el hijo (FiltroProductos) emite el evento filtrar
+   */
+  filtrar(filtros: any) {
+    this.filtros.set(filtros);
+    this.first.set(0);
+  }
+
+  obtenerCategorias() {
+    this.categoriasService.obtenerCategorias().subscribe(
+      (data) => {
+        this.categorias.set(data);
+      }
+    )
   }
 
   obtenerProductos() {
@@ -86,7 +127,7 @@ export class ListaProductos {
             this.toastService.add({ severity: 'success', summary: 'Producto eliminado' });
           },
           error: () => {
-            this.toastService.add({ severity: 'error', summary: 'Error', detail: 'No se pudo eliminar el producto' });
+            this.toastService.add({ severity: 'error', summary: 'Error', detail: 'No se pudo eliminar. Si el producto ya se vendió, podés ponerlo Inactivo', life: 6000 });
           }
         })
       }
