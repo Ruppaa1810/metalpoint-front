@@ -154,6 +154,19 @@ export class Catalogo {
     this.formFiltros.reset();
   }
 
+  // Si lo único elegido es una categoría (o subcategoría) devuelve su nombre, si no null
+  categoriaElegida(): string | null {
+    const { categoria, subcategoria, orden, ...otros } = this.formFiltros.value;
+    const hayOtros = Object.values(otros).some(valor => valor != null && valor !== '');
+
+    if (categoria == null || hayOtros) {
+      return null;
+    }
+
+    const elegida = this.subcategorias().find(c => c.id == subcategoria) ?? this.categorias().find(c => c.id == categoria);
+    return elegida?.nombre ?? null;
+  }
+
   // true si hay algún filtro o búsqueda cargada (para elegir el mensaje cuando no hay resultados)
   hayFiltros(): boolean {
     return Object.values(this.formFiltros.value).some(valor => valor != null && valor !== '');

@@ -90,6 +90,8 @@
             <!-- Mensajes de la documentación de Notion -->
             @if (formFiltros.value.busqueda) {
               <p class="font-semibold">No encontramos productos que coincidan con '{{ formFiltros.value.busqueda }}'</p>
+            } @else if (categoriaElegida(); as nombre) {
+              <p class="font-semibold">Actualmente no tenemos stock de productos en {{ nombre }}</p>
             } @else if (hayFiltros()) {
               <p class="font-semibold">No se encontraron Productos</p>
             } @else {

@@ -19,10 +19,23 @@ export class Carrito {
   private toastService = inject(MessageService);
 
   sumar(item: ItemCarrito) {
+    // Si se pasa del stock queda en el máximo y aviso (Notion: CU-CC-C-003)
+    if (item.cantidad >= item.producto.stock) {
+      this.carritoService.cambiarCantidad(item.producto.id!, item.producto.stock);
+      this.toastService.add({ severity: 'warn', summary: `Solo quedan ${item.producto.stock} unidades en stock`, life: 3000 });
+      return;
+    }
+
     this.carritoService.cambiarCantidad(item.producto.id!, item.cantidad + 1);
   }
 
   restar(item: ItemCarrito) {
+    // Llegar a cero es lo mismo que eliminarlo
+    if (item.cantidad === 1) {
+      this.eliminar(item);
+      return;
+    }
+
     this.carritoService.cambiarCantidad(item.producto.id!, item.cantidad - 1);
   }
 
