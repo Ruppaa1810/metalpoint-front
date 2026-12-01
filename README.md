@@ -29,7 +29,8 @@ Front de una tienda online de hierros y productos metalúrgicos. Proyecto final 
 - Dashboard con pedidos pendientes, productos agotados, usuarios nuevos y alerta de stock bajo
 - Alta, modificación y baja de productos, categorías y marcas
 - Gestión de pedidos: filtros, detalle y cambio de estado
-- Listado de usuarios con su rol
+- Usuarios: listado con su rol y modificación de sus datos básicos
+- Búsqueda de pedidos, productos y clientes desde el dashboard
 
 ## Instalación
 
