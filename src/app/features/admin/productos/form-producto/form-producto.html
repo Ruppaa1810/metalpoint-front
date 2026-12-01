@@ -66,12 +66,21 @@
                         <div>
                             <label class="block text-sm font-medium text-gray-600 dark:text-surface-300 mb-1">Imagen (URL)</label>
                             <input pInputText autocomplete="off" class="w-full" formControlName="imagen_url"
-                                placeholder="e.g. https://direcciónDeImágen" />
+                                placeholder="e.g. https://direcciónDeImágen"
+                                [invalid]="formProducto.get('imagen_url')?.invalid && formProducto.get('imagen_url')?.touched" />
+
+                            @if(formProducto.get('imagen_url')?.invalid && formProducto.get('imagen_url')?.touched){
+                            <small class="text-xs text-red-600">URL de la imagen requerida</small>
+                            }
                         </div>
 
                         <div>
                             <label class="block text-sm font-medium text-gray-600 dark:text-surface-300 mb-1">Descripción</label>
                             <textarea rows="5" cols="30" pTextarea fluid formControlName="descripcion"></textarea>
+
+                            @if(formProducto.get('descripcion')?.invalid && formProducto.get('descripcion')?.touched){
+                            <small class="text-xs text-red-600">Descripción requerida</small>
+                            }
                         </div>
                     </div>
                 </section>

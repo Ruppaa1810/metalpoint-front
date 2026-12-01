@@ -56,8 +56,8 @@ export class FormProducto {
     nombre: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(255)]],
     marca_id: [null as number | null, [Validators.required]],
     categoria_id: [null as number | null, [Validators.required]],
-    imagen_url: [''],
-    descripcion: [''],
+    imagen_url: ['', [Validators.required]],
+    descripcion: ['', [Validators.required]],
     precio: [null as number | null, [Validators.required, Validators.min(0.01)]],
     unidad_medida: ['unidad', [Validators.required]],
     stock: [null as number | null, [Validators.required, Validators.min(0)]],
@@ -147,6 +147,10 @@ export class FormProducto {
 
     if (e.status === 0) {
       mensaje = 'No se pudo conectar con el servidor';
+    } else if (e.status === 404) {
+      // Lo eliminaron mientras lo editaba: aviso y vuelvo a la lista (Notion: CU-GP-A-002)
+      mensaje = 'El producto ya no existe';
+      this.finalizarGuardado();
     } else if (e.status === 422 && e.error?.errors?.imagen_url) {
       mensaje = 'La imagen tiene que ser una URL válida';
     } else if (e.status === 422) {
