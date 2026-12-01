@@ -56,6 +56,12 @@ export class ListaPedidos {
       this.formFiltros.patchValue({ estado: estado });
     }
 
+    // O con ?q= si viene de la búsqueda del dashboard
+    const busqueda = this.route.snapshot.queryParamMap.get('q');
+    if (busqueda) {
+      this.formFiltros.patchValue({ busqueda: busqueda });
+    }
+
     this.obtenerPedidos();
 
     // Cada vez que cambia un filtro vuelvo a pedir los pedidos (como en el catálogo)
