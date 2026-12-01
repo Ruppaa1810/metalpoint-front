@@ -21,6 +21,17 @@ export const appConfig: ApplicationConfig = {
     provideAnimationsAsync(),
     providePrimeNG({
       ripple: true,
+      // Textos de PrimeNG que vienen en inglés
+      translation: {
+        accept: 'Sí',
+        reject: 'No',
+        emptyMessage: 'No hay resultados',
+        emptyFilterMessage: 'No hay resultados',
+        passwordPrompt: 'Ingresá una contraseña',
+        weak: 'Débil',
+        medium: 'Media',
+        strong: 'Fuerte',
+      },
       theme: {
         preset: MyPreset,
         options: {
