@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+<defs>
+<linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cbd5e1"/><stop offset="1" stop-color="#64748b"/></linearGradient>
+<linearGradient id="b" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#94a3b8"/><stop offset="1" stop-color="#475569"/></linearGradient>
+<pattern id="m" width="28" height="18" patternUnits="userSpaceOnUse"><path d="M0 9 L14 0 L28 9 L14 18 Z" fill="none" stroke="#334155" stroke-width="3"/></pattern></defs>
+<rect width="600" height="600" fill="#f1f5f9"/>
+<rect x="288" y="130" width="24" height="400" fill="#475569"/><rect x="190" y="526" width="220" height="18" rx="4" fill="#334155"/><polygon points="70,190 270,190 252,410 88,410" fill="#e2e8f0"/><polygon points="70,190 270,190 252,410 88,410" fill="url(#m)" stroke="#334155" stroke-width="8"/><rect x="62" y="178" width="216" height="20" rx="6" fill="#475569"/><polygon points="330,190 530,190 512,410 348,410" fill="#e2e8f0"/><polygon points="330,190 530,190 512,410 348,410" fill="url(#m)" stroke="#334155" stroke-width="8"/><rect x="322" y="178" width="216" height="20" rx="6" fill="#475569"/><path d="M56 178 Q170 118 284 178 Z" fill="#16a34a" stroke="#14532d" stroke-width="5"/><path d="M316 178 Q430 118 544 178 Z" fill="#2563eb" stroke="#1e3a8a" stroke-width="5"/>
+</svg>

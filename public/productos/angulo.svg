@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+<defs>
+<linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cbd5e1"/><stop offset="1" stop-color="#64748b"/></linearGradient>
+<linearGradient id="b" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#94a3b8"/><stop offset="1" stop-color="#475569"/></linearGradient>
+</defs>
+<rect width="600" height="600" fill="#f1f5f9"/>
+<polygon points="78,380 78,492 348,292 348,180" fill="url(#b)" stroke="#334155" stroke-width="2" stroke-linejoin="round"/><polygon points="78,492 190,492 460,292 348,292" fill="url(#a)" stroke="#334155" stroke-width="2" stroke-linejoin="round"/><polygon points="190,492 190,510 460,310 460,292" fill="url(#b)" stroke="#334155" stroke-width="2" stroke-linejoin="round"/><polygon points="60,380 78,380 348,180 330,180" fill="url(#a)" stroke="#334155" stroke-width="2" stroke-linejoin="round"/><polygon points="78,380 78,492 190,492 190,510 60,510 60,380" fill="#334155" stroke="#1e293b" stroke-width="2"/><polygon points="188,420 188,532 458,332 458,220" fill="url(#b)" stroke="#334155" stroke-width="2" stroke-linejoin="round"/><polygon points="188,532 300,532 570,332 458,332" fill="url(#a)" stroke="#334155" stroke-width="2" stroke-linejoin="round"/><polygon points="300,532 300,550 570,350 570,332" fill="url(#b)" stroke="#334155" stroke-width="2" stroke-linejoin="round"/><polygon points="170,420 188,420 458,220 440,220" fill="url(#a)" stroke="#334155" stroke-width="2" stroke-linejoin="round"/><polygon points="188,420 188,532 300,532 300,550 170,550 170,420" fill="#334155" stroke="#1e293b" stroke-width="2"/>
+</svg>
