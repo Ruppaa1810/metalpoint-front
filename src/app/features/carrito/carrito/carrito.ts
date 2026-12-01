@@ -1,4 +1,5 @@
 import { Component, inject } from '@angular/core';
+import { CurrencyPipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { ConfirmationService, MessageService } from 'primeng/api';
 import { ButtonModule } from 'primeng/button';
@@ -8,7 +9,7 @@ import { ItemCarrito } from '../../../core/models/item-carrito.model';
 
 @Component({
   selector: 'app-carrito',
-  imports: [RouterLink, ButtonModule, DividerModule],
+  imports: [CurrencyPipe, RouterLink, ButtonModule, DividerModule],
   templateUrl: './carrito.html',
   styles: ``,
 })

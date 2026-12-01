@@ -1,4 +1,5 @@
 import { Component, computed, inject, signal } from '@angular/core';
+import { CurrencyPipe } from '@angular/common';
 import { ButtonModule } from 'primeng/button';
 import { TableModule } from 'primeng/table';
 import { SkeletonModule } from 'primeng/skeleton';
@@ -14,7 +15,7 @@ import { ConfirmationService, MessageService } from 'primeng/api';
 
 @Component({
   selector: 'app-lista-productos',
-  imports: [ButtonModule, FiltroProductos, TableModule, SkeletonModule, TagModule, PageHeader],
+  imports: [CurrencyPipe, ButtonModule, FiltroProductos, TableModule, SkeletonModule, TagModule, PageHeader],
   templateUrl: './lista-productos.html',
   styles: ``,
 })

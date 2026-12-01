@@ -46,7 +46,7 @@
         <h1 class="text-3xl font-bold text-slate-900 mb-4">{{ p.nombre }}</h1>
 
         <div class="flex flex-wrap items-center gap-3 mb-6">
-          <span class="text-3xl font-black text-slate-900">$ {{ p.precio.toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }}</span>
+          <span class="text-3xl font-black text-slate-900">{{ p.precio | currency:'ARS' }}</span>
           <p-tag [value]="'por ' + p.unidad_medida" severity="secondary" [rounded]="true"></p-tag>
           @if (p.stock === 0) {
             <p-tag value="Sin stock" severity="danger" [rounded]="true"></p-tag>

@@ -17,7 +17,7 @@
                         <th>Categoría</th>
                         <th>Marca</th>
                         <th>Stock</th>
-                        <th>Precio</th>
+                        <th>Precio (ARS)</th>
                         <th>Status</th>
                         <th>Estado</th>
                         <th>Acciones</th>
@@ -33,7 +33,7 @@
                         <td>{{ product.categoria?.nombre }}</td>
                         <td>{{ product.marca?.nombre }}</td>
                         <td>{{ product.stock }}</td>
-                        <td class="whitespace-nowrap">$ {{ product.precio.toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }}</td>
+                        <td class="whitespace-nowrap">{{ product.precio | currency:'ARS' }}</td>
                         <td>
                             <p-tag [value]="getStatus(product.stock)" [severity]="getSeverity(getStatus(product.stock))" />
                         </td>

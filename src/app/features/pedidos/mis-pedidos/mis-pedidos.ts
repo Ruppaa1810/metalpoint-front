@@ -1,5 +1,5 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import { DatePipe } from '@angular/common';
+import { CurrencyPipe, DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { ButtonModule } from 'primeng/button';
 import { PaginatorModule, PaginatorState } from 'primeng/paginator';
@@ -12,7 +12,7 @@ import { PedidoDetalle } from '../../../shared/components/pedido-detalle/pedido-
 
 @Component({
   selector: 'app-mis-pedidos',
-  imports: [DatePipe, RouterLink, ButtonModule, TagModule, SkeletonModule, PaginatorModule, PedidoDetalle],
+  imports: [CurrencyPipe, DatePipe, RouterLink, ButtonModule, TagModule, SkeletonModule, PaginatorModule, PedidoDetalle],
   templateUrl: './mis-pedidos.html',
   styles: ``,
 })

@@ -25,7 +25,7 @@
             </div>
             <div class="flex flex-wrap items-center gap-3">
               <p-tag [value]="pedido.estado" [severity]="getSeverity(pedido.estado)" />
-              <span class="font-bold text-slate-900">$ {{ pedido.total.toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }}</span>
+              <span class="font-bold text-slate-900">{{ pedido.total | currency:'ARS' }}</span>
               <p-button [label]="pedidoAbierto() === pedido.id ? 'Ocultar detalle' : 'Ver detalle'"
                 severity="secondary" [text]="true" (onClick)="verDetalle(pedido.id!)"></p-button>
             </div>

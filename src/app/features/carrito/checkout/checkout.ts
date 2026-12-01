@@ -1,4 +1,5 @@
 import { Component, inject, signal } from '@angular/core';
+import { CurrencyPipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { HttpErrorResponse } from '@angular/common/http';
@@ -16,7 +17,7 @@ import { Pedido } from '../../../core/models/pedido.model';
 
 @Component({
   selector: 'app-checkout',
-  imports: [RouterLink, ReactiveFormsModule, ButtonModule, InputTextModule, TextareaModule, RadioButtonModule, DividerModule],
+  imports: [CurrencyPipe, RouterLink, ReactiveFormsModule, ButtonModule, InputTextModule, TextareaModule, RadioButtonModule, DividerModule],
   templateUrl: './checkout.html',
   styles: ``,
 })

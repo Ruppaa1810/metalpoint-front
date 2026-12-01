@@ -1,5 +1,5 @@
 import { Component, inject, signal } from '@angular/core';
-import { DatePipe } from '@angular/common';
+import { CurrencyPipe, DatePipe } from '@angular/common';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { HttpErrorResponse } from '@angular/common/http';
 import { TableModule } from 'primeng/table';
@@ -19,7 +19,7 @@ import { PedidoDetalle } from '../../../../shared/components/pedido-detalle/pedi
 
 @Component({
   selector: 'app-lista-pedidos',
-  imports: [DatePipe, ReactiveFormsModule, TableModule, TagModule, ButtonModule, SelectModule, InputTextModule,
+  imports: [CurrencyPipe, DatePipe, ReactiveFormsModule, TableModule, TagModule, ButtonModule, SelectModule, InputTextModule,
     DialogModule, CheckboxModule, PageHeader, PedidoDetalle],
   templateUrl: './lista-pedidos.html',
   styles: ``,

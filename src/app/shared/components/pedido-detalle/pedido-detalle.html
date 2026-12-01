@@ -15,8 +15,8 @@
             <td class="py-2 pr-3 text-slate-800">{{ detalle.producto?.nombre }}</td>
             <td class="py-2 pr-3 text-right">{{ detalle.cantidad }}</td>
             <!-- Precio que se pagó en ese momento, no el precio actual del producto -->
-            <td class="py-2 pr-3 text-right">$ {{ detalle.precio_unitario.toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }}</td>
-            <td class="py-2 text-right font-semibold">$ {{ (detalle.precio_unitario * detalle.cantidad).toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }}</td>
+            <td class="py-2 pr-3 text-right">{{ detalle.precio_unitario | currency:'ARS' }}</td>
+            <td class="py-2 text-right font-semibold">{{ (detalle.precio_unitario * detalle.cantidad) | currency:'ARS' }}</td>
           </tr>
         }
       </tbody>
@@ -27,6 +27,6 @@
     <p><span class="text-slate-500">Envío a:</span> {{ pedido().direccion_envio }}</p>
     <p><span class="text-slate-500">Método de pago:</span> {{ pedido().metodo_pago }}</p>
     <p><span class="text-slate-500">Estado del pago:</span> {{ pedido().estado_pago }}</p>
-    <p><span class="text-slate-500">Total:</span> <strong class="text-slate-900">$ {{ pedido().total.toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }}</strong></p>
+    <p><span class="text-slate-500">Total (pesos argentinos):</span>&nbsp; <strong class="text-slate-900">{{ pedido().total | currency:'ARS' }}</strong></p>
   </div>
 </div>

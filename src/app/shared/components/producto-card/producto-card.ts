@@ -1,4 +1,5 @@
 import { Component, input, output, signal } from '@angular/core';
+import { CurrencyPipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { TagModule } from 'primeng/tag';
 import { ButtonModule } from 'primeng/button';
@@ -6,7 +7,7 @@ import { Producto } from '../../../core/models/producto.model';
 
 @Component({
   selector: 'app-producto-card',
-  imports: [TagModule, ButtonModule, RouterLink],
+  imports: [CurrencyPipe, TagModule, ButtonModule, RouterLink],
   templateUrl: './producto-card.html',
   styles: ``,
 })

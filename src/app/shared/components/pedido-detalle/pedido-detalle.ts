@@ -1,9 +1,10 @@
 import { Component, input } from '@angular/core';
+import { CurrencyPipe } from '@angular/common';
 import { Pedido } from '../../../core/models/pedido.model';
 
 @Component({
   selector: 'app-pedido-detalle',
-  imports: [],
+  imports: [CurrencyPipe, ],
   templateUrl: './pedido-detalle.html',
   styles: ``,
 })

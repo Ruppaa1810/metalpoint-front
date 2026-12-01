@@ -1,4 +1,5 @@
 import { Component, inject, signal } from '@angular/core';
+import { CurrencyPipe } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
 import { ButtonModule } from 'primeng/button';
@@ -13,7 +14,7 @@ import { Producto } from '../../../core/models/producto.model';
 
 @Component({
   selector: 'app-producto-detalle',
-  imports: [RouterLink, ButtonModule, SkeletonModule, TagModule, DividerModule],
+  imports: [CurrencyPipe, RouterLink, ButtonModule, SkeletonModule, TagModule, DividerModule],
   templateUrl: './producto-detalle.html',
   styles: ``,
 })
