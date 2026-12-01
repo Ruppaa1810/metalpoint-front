@@ -1,18 +1,18 @@
 <div class="min-h-screen flex flex-col bg-slate-100">
   <header class="bg-slate-900 text-white shadow-md">
-    <div class="max-w-7xl mx-auto flex items-center justify-between px-4 py-3">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-2 px-2 sm:px-4 py-3">
       <a routerLink="/" class="flex items-center gap-2 text-xl font-bold tracking-tight">
         <i class="pi pi-wrench text-amber-400"></i>
-        <span>Metal<span class="text-amber-400">Point</span></span>
+        <span class="hidden sm:inline">Metal<span class="text-amber-400">Point</span></span>
       </a>
 
-      <div class="flex items-center gap-2 sm:gap-4">
+      <div class="flex items-center gap-1 sm:gap-4">
         <nav class="flex items-center gap-1">
-          <a routerLink="/catalogo" routerLinkActive="bg-slate-800" class="px-3 py-2 rounded-md text-sm font-medium hover:bg-slate-800 transition-colors">
+          <a routerLink="/catalogo" routerLinkActive="bg-slate-800" class="px-2 sm:px-3 py-2 rounded-md text-sm font-medium whitespace-nowrap hover:bg-slate-800 transition-colors">
             Catálogo
           </a>
           @if (nombreUsuario()) {
-            <a routerLink="/mis-pedidos" routerLinkActive="bg-slate-800" class="px-3 py-2 rounded-md text-sm font-medium hover:bg-slate-800 transition-colors">
+            <a routerLink="/mis-pedidos" routerLinkActive="bg-slate-800" class="px-2 sm:px-3 py-2 rounded-md text-sm font-medium whitespace-nowrap hover:bg-slate-800 transition-colors">
               Mis pedidos
             </a>
           }
@@ -32,7 +32,7 @@
 
         @if (nombreUsuario()) {
           <a routerLink="/perfil" title="Mi perfil" class="flex items-center gap-2 text-sm hover:text-amber-400 transition-colors">
-            <i class="pi pi-user"></i>{{ nombreUsuario() }}
+            <i class="pi pi-user"></i><span class="hidden md:inline">{{ nombreUsuario() }}</span>
           </a>
           <p-button icon="pi pi-sign-out" severity="secondary" [text]="true" ariaLabel="Cerrar sesión"
             title="Cerrar sesión" (onClick)="cerrarSesion()"></p-button>

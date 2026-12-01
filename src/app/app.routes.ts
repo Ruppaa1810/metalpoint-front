@@ -9,6 +9,7 @@ import { AdminLayout } from './core/layouts/admin-layout/admin-layout';
 import { Login } from './features/auth/login/login';
 import { Registro } from './features/auth/registro/registro';
 import { PublicLayout } from './core/layouts/public-layout/public-layout';
+import { Home } from './features/home/home/home';
 import { Catalogo } from './features/catalogo/catalogo/catalogo';
 import { ProductoDetalle } from './features/catalogo/producto-detalle/producto-detalle';
 import { Carrito } from './features/carrito/carrito/carrito';
@@ -51,7 +52,7 @@ export const routes: Routes = [
             { path: 'checkout', component: Checkout, title: 'Checkout', canActivate: [authGuard] },  // hay que iniciar sesión
             { path: 'mis-pedidos', component: MisPedidos, title: 'Mis pedidos', canActivate: [authGuard] },
             { path: 'perfil', component: Perfil, title: 'Mi perfil', canActivate: [authGuard] },
-            { path: '', pathMatch: 'full', redirectTo: 'catalogo' }
+            { path: '', pathMatch: 'full', component: Home, title: 'MetalPoint' }
         ]
     },
     { path: '**', redirectTo: '' }

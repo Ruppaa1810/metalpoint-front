@@ -1,4 +1,5 @@
 import { Component, computed, inject, signal } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { ButtonModule } from 'primeng/button';
 import { SkeletonModule } from 'primeng/skeleton';
@@ -32,6 +33,7 @@ export class Catalogo {
   private marcasService = inject(MarcasService);
   private carritoService = inject(CarritoService);
   private toastService = inject(MessageService);
+  private route = inject(ActivatedRoute);
 
   protected productos = signal<Producto[]>([]);
   protected cargando = signal<boolean>(false);
@@ -125,6 +127,12 @@ export class Catalogo {
       next: (data: Categoria[]) => {
         // En el primer select van solo las categorías principales
         this.categorias.set(data.filter(c => c.categoria_padre_id == null));
+
+        // Si viene de la página principal con ?categoria=1, arranco con ese filtro puesto
+        const categoria = this.route.snapshot.queryParamMap.get('categoria');
+        if (categoria) {
+          this.formFiltros.patchValue({ categoria: Number(categoria) });
+        }
       }
     });
   }

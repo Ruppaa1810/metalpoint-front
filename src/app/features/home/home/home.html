@@ -10,17 +10,12 @@
     </h1>
     <p class="text-lg text-slate-300 max-w-2xl mb-8">
       Materiales y productos metalúrgicos para tu obra, taller o industria.
-      Compra online o cotizá tu proyecto con nosotros.
+      Comprá online y seguí tus pedidos desde tu cuenta.
     </p>
     <div class="flex flex-wrap gap-3">
       <a routerLink="/catalogo">
         <p-button label="Ver catálogo" icon="pi pi-th-large" [raised]="true"></p-button>
       </a>
-      @if (esAdmin()) {
-        <a routerLink="/admin">
-          <p-button label="Panel de administración" icon="pi pi-wrench" severity="secondary" [outlined]="true"></p-button>
-        </a>
-      }
     </div>
   </div>
 </section>
@@ -31,7 +26,7 @@
         <p class="text-sm text-red-700 flex items-center gap-2">
           <i class="pi pi-exclamation-triangle"></i> No se pudieron cargar los datos de la tienda.
         </p>
-        <p-button label="Reintentar" icon="pi pi-refresh" severity="danger" [text]="true" (onClick)="cargarDatos()"></p-button>
+        <p-button label="Reintentar" icon="pi pi-refresh" severity="danger" [text]="true" (onClick)="obtenerDatos()"></p-button>
       </div>
     </div>
   }
@@ -54,7 +49,7 @@
         </div>
       } @else {
         <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-          @for (cat of categoriasPrincipales(); track cat.id) {
+          @for (cat of categorias(); track cat.id) {
             <a routerLink="/catalogo" [queryParams]="{ categoria: cat.id }"
                class="group bg-white rounded-xl border border-slate-200 p-6 hover:border-amber-400 hover:shadow-md transition-all">
               <i class="pi pi-folder text-2xl text-amber-500"></i>
@@ -87,11 +82,7 @@
         } @else {
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             @for (producto of destacados(); track producto.id) {
-              <app-producto-card [producto]="producto"
-                                 [enCarrito]="enCarrito(producto)"
-                                 [cantidadEnCarrito]="cantidadEnCarrito(producto)"
-                                 (agregar)="agregarAlCarrito($event)"
-                                 (quitar)="quitarDelCarrito($event)" />
+              <app-producto-card [producto]="producto" (agregarCarrito)="sumarAlCarrito($event)" />
             }
           </div>
         }
@@ -102,9 +93,9 @@
 <section class="max-w-7xl mx-auto px-4 py-12">
   <div class="bg-slate-900 rounded-2xl text-white p-8 md:p-12 flex flex-col md:flex-row items-center gap-8">
     <div class="flex-1">
-      <h2 class="text-2xl md:text-3xl font-bold mb-2">¿Necesitás algo especial?</h2>
-      <p class="text-slate-300">Cortamos, perforamos y doblamos a medida. Escribinos y te hacemos la cotización.</p>
+      <h2 class="text-2xl md:text-3xl font-bold mb-2">¿Buscás algo en particular?</h2>
+      <p class="text-slate-300">En el catálogo podés filtrar por categoría, marca y precio.</p>
     </div>
-    <p-button label="Ir al catálogo" icon="pi pi-shopping-cart" [routerLink]="['/catalogo']"></p-button>
+    <a routerLink="/catalogo"><p-button label="Ir al catálogo" icon="pi pi-shopping-cart"></p-button></a>
   </div>
 </section>
