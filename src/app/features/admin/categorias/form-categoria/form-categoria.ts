@@ -96,7 +96,7 @@ export class FormCategoria {
 
     if (e.status === 0) {
       mensaje = 'No se pudo conectar con el servidor';
-    } else if (e.status === 422 && e.error?.errors?.nombre?.[0] === 'validation.unique') {
+    } else if (e.status === 422 && e.error?.errors?.nombre) {
       mensaje = 'Ya existe una categoría con ese nombre';
     } else if (e.status === 422) {
       mensaje = 'Los datos enviados no son válidos';
