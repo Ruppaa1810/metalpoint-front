@@ -16,6 +16,7 @@ import { adminGuard } from './core/guards/admin-guard';
 import { authGuard } from './core/guards/auth-guard';
 import { Checkout } from './features/carrito/checkout/checkout';
 import { MisPedidos } from './features/pedidos/mis-pedidos/mis-pedidos';
+import { Perfil } from './features/perfil/perfil/perfil';
 import { ListaPedidos } from './features/admin/pedidos/lista-pedidos/lista-pedidos';
 import { Dashboard } from './features/admin/dashboard/dashboard/dashboard';
 import { ListaUsuarios } from './features/admin/usuarios/lista-usuarios/lista-usuarios';
@@ -49,6 +50,7 @@ export const routes: Routes = [
             { path: 'carrito', component: Carrito, title: 'Carrito' },
             { path: 'checkout', component: Checkout, title: 'Checkout', canActivate: [authGuard] },  // hay que iniciar sesión
             { path: 'mis-pedidos', component: MisPedidos, title: 'Mis pedidos', canActivate: [authGuard] },
+            { path: 'perfil', component: Perfil, title: 'Mi perfil', canActivate: [authGuard] },
             { path: '', pathMatch: 'full', redirectTo: 'catalogo' }
         ]
     },

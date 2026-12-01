@@ -1,0 +1,40 @@
+<div class="max-w-3xl mx-auto px-4 py-8">
+  @if (usuario(); as u) {
+    <div class="bg-white rounded-xl border border-slate-200 overflow-hidden">
+      <div class="bg-slate-900 px-6 py-8 text-white">
+        <div class="flex items-center gap-4">
+          <div class="w-16 h-16 rounded-full bg-amber-400 text-slate-900 flex items-center justify-center text-2xl font-black">
+            {{ u.name.charAt(0) }}{{ u.name.split(' ')[1]?.charAt(0) ?? '' }}
+          </div>
+          <div>
+            <h1 class="text-xl font-bold">{{ u.name }}</h1>
+            <p class="text-slate-300 text-sm">{{ u.email }}</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-6">
+        <div class="flex justify-between items-center">
+          <span class="text-sm text-slate-500">Rol asignado</span>
+          <p-tag [value]="rol ?? 'Sin rol'" severity="warn" icon="pi pi-shield"></p-tag>
+        </div>
+        <p-divider></p-divider>
+
+        <form [formGroup]="formPerfil" (ngSubmit)="guardarPerfil()">
+          <label for="direccion" class="block font-bold text-slate-900 mb-1">Dirección de envío predeterminada</label>
+          <p class="text-sm text-slate-500 mb-3">Cuando compres va a aparecer cargada, y ahí la podés cambiar.</p>
+          <textarea pTextarea id="direccion" rows="2" fluid formControlName="direccion" placeholder="Calle, número, ciudad"></textarea>
+          @if (formPerfil.get('direccion')?.invalid && formPerfil.get('direccion')?.touched) {
+            <small class="text-red-600">La dirección tiene que tener entre 5 y 255 caracteres.</small>
+          }
+          <div class="flex flex-wrap gap-3 mt-4">
+            <p-button type="submit" label="Guardar" icon="pi pi-save" [loading]="isLoading()"></p-button>
+            <a routerLink="/mis-pedidos"><p-button label="Ver mis pedidos" icon="pi pi-list" severity="secondary" [outlined]="true"></p-button></a>
+          </div>
+        </form>
+      </div>
+    </div>
+  } @else {
+    <p-skeleton width="100%" height="320px" borderRadius="12px"></p-skeleton>
+  }
+</div>

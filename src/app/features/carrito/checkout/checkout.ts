@@ -10,6 +10,7 @@ import { DividerModule } from 'primeng/divider';
 import { MessageService } from 'primeng/api';
 import { finalize } from 'rxjs';
 import { CarritoService } from '../../../core/services/carrito.service';
+import { PerfilService } from '../../../core/services/perfil.service';
 import { PedidosService } from '../../../core/services/pedidos.service';
 import { Pedido } from '../../../core/models/pedido.model';
 
@@ -23,6 +24,7 @@ export class Checkout {
   private fb = inject(FormBuilder);
   protected carritoService = inject(CarritoService);
   private pedidosService = inject(PedidosService);
+  private perfilService = inject(PerfilService);
   private toastService = inject(MessageService);
 
   protected isLoading = signal(false);
@@ -46,10 +48,20 @@ export class Checkout {
 
   ngOnInit() {
     this.validarTarjeta('Tarjeta');
+    this.cargarDireccion();
 
     // Cuando cambia el método de pago, los datos de la tarjeta pasan a ser obligatorios o no
     this.formCheckout.get('metodo_pago')?.valueChanges.subscribe(metodo => {
       this.validarTarjeta(metodo);
+    });
+  }
+
+  // Arranco con la dirección guardada en el perfil (si no escribió otra mientras cargaba)
+  cargarDireccion() {
+    this.perfilService.obtenerPerfil().subscribe((data) => {
+      if (data.direccion && !this.formCheckout.value.direccion_envio) {
+        this.formCheckout.patchValue({ direccion_envio: data.direccion });
+      }
     });
   }
 
