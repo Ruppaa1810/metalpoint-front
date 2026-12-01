@@ -42,6 +42,7 @@ export class PublicLayout {
   sesionCerrada() {
     this.nombreUsuario.set('');
     this.esAdmin.set(false);
+    this.carritoService.vaciar(); // así el próximo que entre no ve el carrito de otro
     this.toastService.add({ severity: 'success', summary: 'Sesión cerrada correctamente', life: 3000 });
     this.router.navigate(['/catalogo']);
   }

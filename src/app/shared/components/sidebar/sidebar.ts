@@ -7,6 +7,7 @@ import { AvatarModule } from 'primeng/avatar';
 import { ButtonModule } from 'primeng/button';
 import { Router, RouterModule } from '@angular/router';
 import { AuthService } from '../../../core/services/auth.service';
+import { CarritoService } from '../../../core/services/carrito.service';
 
 
 @Component({
@@ -18,6 +19,7 @@ import { AuthService } from '../../../core/services/auth.service';
 })
 export class Sidebar {
   private authService = inject(AuthService);
+  private carritoService = inject(CarritoService);
   private toastService = inject(MessageService);
   private router = inject(Router);
 
@@ -58,6 +60,7 @@ export class Sidebar {
   }
 
   sesionCerrada() {
+    this.carritoService.vaciar();
     this.toastService.add({ severity: 'success', summary: 'Sesión cerrada correctamente', life: 3000 });
     this.router.navigate(['/login']);
   }
