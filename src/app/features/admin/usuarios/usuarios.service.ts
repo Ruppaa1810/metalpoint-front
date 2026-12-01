@@ -20,4 +20,8 @@ export class UsuariosService {
 
     return this.httpClient.get<any>(this.apiURL, { params });
   }
+
+  actualizarUsuario(usuario: any, id_usuario: number) {
+    return this.httpClient.put<any>(`${this.apiURL}/${id_usuario}`, usuario);
+  }
 }
